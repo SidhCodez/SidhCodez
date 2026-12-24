@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile cards — README preview</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: #171110; }
+  body {
+    margin: 0;
+    background: #171110;
+    color: #f6efe9;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap;
+    padding: 15px 28px;
+    background: rgba(23, 17, 16, .93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #322522;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .brand-mark { display: grid; grid-template-columns: repeat(3, 8px); gap: 3px; flex: none; }
+  .brand-mark i { display: block; width: 8px; height: 8px; border-radius: 2px; background: #E1141A; }
+  .brand-mark i:nth-child(2), .brand-mark i:nth-child(4) { background: #9A1218; opacity: .45; }
+  .brand-mark i:nth-child(6), .brand-mark i:nth-child(8) { background: #FF5A5E; opacity: .8; }
+  .brand-mark i:nth-child(3), .brand-mark i:nth-child(7) { background: #F08A80; opacity: .55; }
+  .brand strong { display: block; font-size: 15px; letter-spacing: -.01em; }
+  .brand span { display: block; margin-top: 2px; font-size: 12px; color: #a9938a; }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .seg {
+    display: inline-flex; padding: 3px; gap: 2px;
+    background: #211816; border: 1px solid #3a2a26; border-radius: 10px;
+  }
+  .seg button, .reload {
+    appearance: none; border: 0; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600;
+    color: #cbbab2; background: transparent; border-radius: 7px;
+    padding: 7px 13px;
+  }
+  .seg button:hover, .reload:hover { color: #fff; background: #2c201d; }
+  .seg button.active { color: #1E0B0C; background: #FBF3EC; }
+  .seg button:focus-visible, .reload:focus-visible, .item:focus-visible { outline: 2px solid #FF5A5E; outline-offset: 3px; }
+  .reload { border: 1px solid #3a2a26; padding: 8px 13px; }
+  .hint { padding: 14px 28px 0; font-size: 12.5px; color: #9d877f; }
+  .stage {
+    display: flex; flex-wrap: wrap; align-items: flex-start;
+    justify-content: center; justify-content: safe center; gap: 32px;
+    width: 100%; min-width: 0;
+    padding: 22px 28px 72px;
+  }
+  .stage[data-view="light"] .sheet[data-scheme="dark"],
+  .stage[data-view="dark"] .sheet[data-scheme="light"] { display: none; }
+  .sheet { flex: 0 0 880px; width: 880px; }
+  .sheet-head {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 2px 10px;
+    color: #d2c2ba; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .sheet-head::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: #FBF3EC; }
+  .sheet[data-scheme="dark"] .sheet-head::before { background: #FF5A5E; }
+  .sheet-head .meta { margin-left: auto; color: #9b8780; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .sheet-canvas {
+    width: 880px; padding: 26px 0;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 24px 70px rgba(0,0,0,.38);
+  }
+  .sheet[data-scheme="light"] .sheet-canvas { background: #ffffff; }
+  .sheet[data-scheme="dark"] .sheet-canvas { background: #0d1117; }
+  .readme { width: 880px; margin: 0 auto; }
+  .row { display: flex; justify-content: center; align-items: flex-start; column-gap: 0.5%; margin: 0 0 13px; }
+  .row:last-child { margin-bottom: 0; }
+  .row.single .item { width: 100%; }
+  .row.pair .item { width: 49%; }
+  .row.links .item { width: 23%; }
+  .item { display: block; text-decoration: none; line-height: 0; border-radius: 26px; }
+  .item img { display: block; width: 100%; height: auto; }
+  .note { padding: 0 28px 40px; color: #9d877f; font-size: 12.5px; line-height: 1.55; max-width: 900px; }
+  .note code { color: #e6d8d1; background: #241917; padding: 2px 6px; border-radius: 5px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <div>
+      <strong>Profile cards</strong>
+      <span>README preview · 880 px GitHub column</span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Preview theme">
+      <button type="button" data-view="both" class="active" aria-pressed="true">Both</button>
+      <button type="button" data-view="light" aria-pressed="false">Light</button>
+      <button type="button" data-view="dark" aria-pressed="false">Dark</button>
+    </div>
+    <button type="button" class="reload" onclick="location.reload()">Restart loops</button>
+  </div>
+</header>
+<p class="hint">No fetched GitHub data was found, so the stats, languages and streak cards are clearly marked Sample data. Cards loop every 12 seconds; the resting state is the finished card. With <code>prefers-reduced-motion</code>, the finished cards show with no movement.</p>
+<main class="stage" data-view="both">
+  <section class="sheet" data-scheme="light" aria-label="Light theme preview">
+    <div class="sheet-head">Light <span class="meta">100% = 880 px · pairs 49% · buttons 23%</span></div>
+    <div class="sheet-canvas"><div class="readme">
+<div class="row single"><span class="item"><img src="../profile/cards/header-light.svg" alt="SIDDIQ — Frontend developer &amp; UI/UX designer in Bengaluru, India. Portrait in a 40 by 40 square grid beside a pixel-square name."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/about-light.svg" alt="Git log: Building AlechemyDocs: prompt frameworks for builders (today); Learning React 19 + TypeScript patterns (this week); Shipped SkillBridge: verified skills for hiring (last month); Started building in public (2024)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/stack-light.svg" alt="Tech stack: React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, Node.js, Vite, Supabase, Vercel, Netlify, Notion, Figma, Git, GitHub, VS Code."></span></div>
+<div class="row pair"><span class="item"><img src="../profile/cards/stats-light.svg" alt="GitHub activity: 725 commits, 42 pull requests, 31 issues, 186 stars and 24 repositories (sample data)."></span><span class="item"><img src="../profile/cards/languages-light.svg" alt="Most used languages: TypeScript 34%, JavaScript 22%, CSS 14%, HTML 11%, Python 8%, MDX 5%, Other 6% (sample data)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/streak-light.svg" alt="Contribution calendar: 1,066 contributions in the last year; current streak 9 days (Dec 15 - Dec 23, 2026); longest streak 34 days (Jun 11 - Jul 14, 2026) (sample data)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/projects-heading-light.svg" alt="Selected projects — 4 repositories."></span></div>
+<div class="row pair"><a class="item" href="https://github.com/SidhCodez/Alechemy-Docs" target="_blank" rel="noopener"><img src="../profile/cards/project-alechemydocs-light.svg" alt="AlechemyDocs — Prompt framework docs for hackathons and builders, built with mdBook. Main language: HTML; tags: mdBook, Docs, AI."></a><a class="item" href="https://github.com/SidhCodez/keel" target="_blank" rel="noopener"><img src="../profile/cards/project-keel-light.svg" alt="Keel — Offline-first Android app that unifies work tracking, habit streaks and locked journaling. Main language: TypeScript; tags: Android, Expo, Offline."></a></div>
+<div class="row pair"><a class="item" href="https://github.com/SidhCodez/Resumind-smart-analyzer" target="_blank" rel="noopener"><img src="../profile/cards/project-resumind-light.svg" alt="Resumind — Client-side AI resume analyzer with ATS feedback, built on React 19 and Puter.js. Main language: TypeScript; tags: React, AI, PDF."></a><a class="item" href="https://github.com/SidhCodez/Mock-interview-ai" target="_blank" rel="noopener"><img src="../profile/cards/project-interviewai-light.svg" alt="InterviewAI — Client-side mock interviews with AI question banks, WebRTC capture and rubric scoring. Main language: JavaScript; tags: React, WebRTC, AI."></a></div>
+<div class="row links"><a class="item" href="https://instagram.com/vinsmoke.sidy" target="_blank" rel="noopener"><img src="../profile/cards/link-instagram-light.svg" alt="Instagram: @vinsmoke.sidy"></a><a class="item" href="https://github.com/SidhCodez" target="_blank" rel="noopener"><img src="../profile/cards/link-github-light.svg" alt="GitHub: SidhCodez"></a><a class="item" href="https://www.linkedin.com/in/siddiq-dev" target="_blank" rel="noopener"><img src="../profile/cards/link-linkedin-light.svg" alt="LinkedIn: in/siddiq-dev"></a><a class="item" href="mailto:siddiq080806@gmail.com" target="_blank" rel="noopener"><img src="../profile/cards/link-email-light.svg" alt="Email: siddiq080806@gmail.com"></a></div>
+<div class="row single"><span class="item"><img src="../profile/cards/footer-light.svg" alt="git push origin main — the progress bar fills, then: Everything up-to-date."></span></div>
+    </div></div>
+  </section>
+  <section class="sheet" data-scheme="dark" aria-label="Dark theme preview">
+    <div class="sheet-head">Dark <span class="meta">100% = 880 px · pairs 49% · buttons 23%</span></div>
+    <div class="sheet-canvas"><div class="readme">
+<div class="row single"><span class="item"><img src="../profile/cards/header-dark.svg" alt="SIDDIQ — Frontend developer &amp; UI/UX designer in Bengaluru, India. Portrait in a 40 by 40 square grid beside a pixel-square name."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/about-dark.svg" alt="Git log: Building AlechemyDocs: prompt frameworks for builders (today); Learning React 19 + TypeScript patterns (this week); Shipped SkillBridge: verified skills for hiring (last month); Started building in public (2024)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/stack-dark.svg" alt="Tech stack: React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, Node.js, Vite, Supabase, Vercel, Netlify, Notion, Figma, Git, GitHub, VS Code."></span></div>
+<div class="row pair"><span class="item"><img src="../profile/cards/stats-dark.svg" alt="GitHub activity: 725 commits, 42 pull requests, 31 issues, 186 stars and 24 repositories (sample data)."></span><span class="item"><img src="../profile/cards/languages-dark.svg" alt="Most used languages: TypeScript 34%, JavaScript 22%, CSS 14%, HTML 11%, Python 8%, MDX 5%, Other 6% (sample data)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/streak-dark.svg" alt="Contribution calendar: 1,066 contributions in the last year; current streak 9 days (Dec 15 - Dec 23, 2026); longest streak 34 days (Jun 11 - Jul 14, 2026) (sample data)."></span></div>
+<div class="row single"><span class="item"><img src="../profile/cards/projects-heading-dark.svg" alt="Selected projects — 4 repositories."></span></div>
+<div class="row pair"><a class="item" href="https://github.com/SidhCodez/Alechemy-Docs" target="_blank" rel="noopener"><img src="../profile/cards/project-alechemydocs-dark.svg" alt="AlechemyDocs — Prompt framework docs for hackathons and builders, built with mdBook. Main language: HTML; tags: mdBook, Docs, AI."></a><a class="item" href="https://github.com/SidhCodez/keel" target="_blank" rel="noopener"><img src="../profile/cards/project-keel-dark.svg" alt="Keel — Offline-first Android app that unifies work tracking, habit streaks and locked journaling. Main language: TypeScript; tags: Android, Expo, Offline."></a></div>
+<div class="row pair"><a class="item" href="https://github.com/SidhCodez/Resumind-smart-analyzer" target="_blank" rel="noopener"><img src="../profile/cards/project-resumind-dark.svg" alt="Resumind — Client-side AI resume analyzer with ATS feedback, built on React 19 and Puter.js. Main language: TypeScript; tags: React, AI, PDF."></a><a class="item" href="https://github.com/SidhCodez/Mock-interview-ai" target="_blank" rel="noopener"><img src="../profile/cards/project-interviewai-dark.svg" alt="InterviewAI — Client-side mock interviews with AI question banks, WebRTC capture and rubric scoring. Main language: JavaScript; tags: React, WebRTC, AI."></a></div>
+<div class="row links"><a class="item" href="https://instagram.com/vinsmoke.sidy" target="_blank" rel="noopener"><img src="../profile/cards/link-instagram-dark.svg" alt="Instagram: @vinsmoke.sidy"></a><a class="item" href="https://github.com/SidhCodez" target="_blank" rel="noopener"><img src="../profile/cards/link-github-dark.svg" alt="GitHub: SidhCodez"></a><a class="item" href="https://www.linkedin.com/in/siddiq-dev" target="_blank" rel="noopener"><img src="../profile/cards/link-linkedin-dark.svg" alt="LinkedIn: in/siddiq-dev"></a><a class="item" href="mailto:siddiq080806@gmail.com" target="_blank" rel="noopener"><img src="../profile/cards/link-email-dark.svg" alt="Email: siddiq080806@gmail.com"></a></div>
+<div class="row single"><span class="item"><img src="../profile/cards/footer-dark.svg" alt="git push origin main — the progress bar fills, then: Everything up-to-date."></span></div>
+    </div></div>
+  </section>
+</main>
+<p class="note">This page is generated by <code>profile/render.mjs</code> and served locally by <code>npm run preview</code>. The images are the exact SVGs referenced by <code>README.md</code>; cards are embedded as images, so interaction is limited to the surrounding project and link anchors.</p>
+<script>
+  (() => {
+    const stage = document.querySelector('.stage');
+    const buttons = [...document.querySelectorAll('.seg button')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        stage.dataset.view = button.dataset.view;
+        for (const other of buttons) {
+          const active = other === button;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-pressed', String(active));
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

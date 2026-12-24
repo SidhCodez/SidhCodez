@@ -1,0 +1,95 @@
+{
+  "username": "SidhCodez",
+  "shortName": "SIDDIQ",
+  "role": "Frontend developer & UI/UX designer",
+  "location": "Bengaluru, India",
+  "photo": "profile/assets/photo.png",
+  "about": [
+    {
+      "message": "Building AlechemyDocs: prompt frameworks for builders",
+      "date": "today"
+    },
+    {
+      "message": "Learning React 19 + TypeScript patterns",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped SkillBridge: verified skills for hiring",
+      "date": "last month"
+    },
+    {
+      "message": "Started building in public",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "React", "icon": "react" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "Vercel", "icon": "vercel" },
+    { "name": "Netlify", "icon": "netlify" },
+    { "name": "Notion", "icon": "notion" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "VS Code", "icon": "visualstudiocode" }
+  ],
+  "projects": [
+    {
+      "name": "AlechemyDocs",
+      "url": "https://github.com/SidhCodez/Alechemy-Docs",
+      "description": "Prompt framework docs for hackathons and builders, built with mdBook.",
+      "language": "HTML",
+      "tags": ["mdBook", "Docs", "AI"]
+    },
+    {
+      "name": "Keel",
+      "url": "https://github.com/SidhCodez/keel",
+      "description": "Offline-first Android app that unifies work tracking, habit streaks and locked journaling.",
+      "language": "TypeScript",
+      "tags": ["Android", "Expo", "Offline"]
+    },
+    {
+      "name": "Resumind",
+      "url": "https://github.com/SidhCodez/Resumind-smart-analyzer",
+      "description": "Client-side AI resume analyzer with ATS feedback, built on React 19 and Puter.js.",
+      "language": "TypeScript",
+      "tags": ["React", "AI", "PDF"]
+    },
+    {
+      "name": "InterviewAI",
+      "url": "https://github.com/SidhCodez/Mock-interview-ai",
+      "description": "Client-side mock interviews with AI question banks, WebRTC capture and rubric scoring.",
+      "language": "JavaScript",
+      "tags": ["React", "WebRTC", "AI"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/vinsmoke.sidy",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/SidhCodez",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/siddiq-dev",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:siddiq080806@gmail.com",
+      "icon": "gmail"
+    }
+  ]
+}

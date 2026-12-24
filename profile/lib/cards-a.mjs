@@ -5,22 +5,17 @@
 import {
   Card,
   THEMES,
-  LANGUAGE_COLORS,
   LOOP,
   frame,
   cardLabel,
   sampleBadge,
   fitFontSize,
   textWidth,
-  wrapLines,
-  hash32,
   rand01,
   shortHash,
   fmt,
   num,
   iconSvg,
-  hasSimpleIcon,
-  arrowIcon,
 } from './core.mjs';
 import { prepareLanguages } from './sample.mjs';
 
@@ -310,15 +305,24 @@ export function buildAbout(themeName, ctx) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. Stack — 1280 x 390                                               */
+/* 3. Stack — 8 tiles per row, 1280 x 554 for 32 tools                 */
 /* ------------------------------------------------------------------ */
 
 export function buildStack(themeName, ctx) {
   const theme = THEMES[themeName];
-  const tools = (ctx.config.stack || []).slice(0, 24);
+  const tools = (ctx.config.stack || []).slice(0, 40);
+  const tileGap = 12;
+  const margin = 36;
+  const perRow = 8;
+  const tileW = (1280 - margin * 2 - tileGap * (perRow - 1)) / perRow;
+  const tileH = 106;
+  const startY = 68;
+  const rowGap = 10;
+  const rows = Math.max(1, Math.ceil(tools.length / perRow));
+  const height = startY + rows * tileH + (rows - 1) * rowGap + 32;
   const card = new Card({
     width: 1280,
-    height: 390,
+    height,
     theme,
     title: 'Stack',
     desc: `Tools: ${tools.map((tool) => tool.name).join(', ')}.`,
@@ -338,41 +342,30 @@ export function buildStack(themeName, ctx) {
     })
   );
 
-  const tileGap = 12;
-  const margin = 36;
-  const perRow = 8;
-  const tileW = (1280 - margin * 2 - tileGap * (perRow - 1)) / perRow;
-  const tileH = 132;
-  const startY = 72;
-  const rowGap = 14;
-
   tools.forEach((tool, index) => {
     const col = index % perRow;
     const row = Math.floor(index / perRow);
     const x = margin + col * (tileW + tileGap);
     const y = startY + row * (tileH + rowGap);
-    const delay = Number((index * 0.055).toFixed(3));
-    const nameSize = fitFontSize(tool.name, tileW - 16, 15.5, 11.5);
-
-    const comment = hasSimpleIcon(tool.icon) ? '' : '';
-    void comment;
+    const delay = Number((index * 0.05).toFixed(3));
+    const nameSize = fitFontSize(tool.name, tileW - 20, 15, 10.5);
     const logoSvg = iconSvg(tool.icon, {
-      x: x + tileW / 2 - 21,
-      y: y + 23,
-      size: 42,
+      x: x + tileW / 2 - 17,
+      y: y + 18,
+      size: 34,
       color: theme.text,
     });
     const indexLabel = String(index + 1).padStart(2, '0');
 
     card.add(
       `<g class="tile" style="animation-delay:${delay}s">` +
-        `<rect x="${num(x)}" y="${num(y)}" width="${num(tileW)}" height="${tileH}" rx="18" fill="${theme.sq0}" stroke="${theme.border}" stroke-width="1.4"/>` +
-        card.text(indexLabel, { x: x + 13, y: y + 21, size: 10.5, weight: 600, fill: theme.muted, ls: 0.4 }) +
-        `<rect x="${num(x + tileW - 21)}" y="${num(y + 13)}" width="8" height="8" rx="2" fill="${theme.sq2}"/>` +
+        `<rect x="${num(x)}" y="${num(y)}" width="${num(tileW)}" height="${tileH}" rx="17" fill="${theme.sq0}" stroke="${theme.border}" stroke-width="1.4"/>` +
+        card.text(indexLabel, { x: x + 12, y: y + 20, size: 10.5, weight: 600, fill: theme.muted, ls: 0.4 }) +
+        `<rect x="${num(x + tileW - 20)}" y="${num(y + 12)}" width="8" height="8" rx="2" fill="${theme.sq2}"/>` +
         logoSvg +
         card.text(tool.name, {
           x: x + tileW / 2,
-          y: y + 101,
+          y: y + 85,
           size: nameSize,
           weight: 600,
           fill: theme.text,
@@ -495,12 +488,13 @@ export function buildStats(themeName, ctx) {
 export function buildLanguages(themeName, ctx) {
   const theme = THEMES[themeName];
   const entries = prepareLanguages(ctx.data.languages).slice(0, 7);
+  const also = (ctx.config.resumeLanguages || []).map(String).filter(Boolean);
   const card = new Card({
     width: 630,
     height: 420,
     theme,
     title: 'Most used languages',
-    desc: `${entries.map((entry) => `${entry.name} ${entry.squares}%`).join(', ')}.${ctx.sample ? ' Sample data.' : ''}`,
+    desc: `${entries.map((entry) => `${entry.name} ${entry.squares}%`).join(', ')}.${also.length ? ` Also from resume, not part of the percentage grid: ${also.join(', ')}.` : ''}${ctx.sample ? ' Sample data.' : ''}`,
   });
   frame(card, 26);
   cardLabel(card, 'LANGUAGES', 32, 50);
@@ -530,13 +524,12 @@ export function buildLanguages(themeName, ctx) {
     );
   });
 
-  /* Legend */
-  const legendX = 306;
+  /* Legend (real GitHub shares). Rows tighten up when the resume row is shown. */
   const swatchX = 306;
   const nameX = 332;
   const pctX = 594;
   const legendTop = 104;
-  const legendStep = 37;
+  const legendStep = also.length ? (entries.length >= 6 ? 30 : 34) : 37;
 
   entries.forEach((entry, index) => {
     const y = legendTop + index * legendStep;
@@ -548,8 +541,60 @@ export function buildLanguages(themeName, ctx) {
     card.add(card.text(`${entry.squares}%`, { x: pctX, y, size: 17, weight: 600, fill: theme.text, anchor: 'end' }));
   });
 
+  /* Resume languages are shown as flat chips: they never enter the 100% grid. */
+  if (also.length) {
+    const lastRow = entries.length ? legendTop + (entries.length - 1) * legendStep : 96;
+    const dividerY = lastRow + 24;
+    const labelY = dividerY + 24;
+    card.add(
+      `<line x1="${swatchX}" y1="${num(dividerY)}" x2="${pctX}" y2="${num(dividerY)}" stroke="${theme.border}" stroke-width="1.2"/>`
+    );
+    card.add(`<rect x="${swatchX}" y="${num(labelY - 7.5)}" width="7.5" height="7.5" rx="2" fill="${theme.accent}"/>`);
+    card.add(
+      card.text('ALSO FROM RESUME', {
+        x: swatchX + 14,
+        y: labelY,
+        size: 12,
+        weight: 700,
+        fill: theme.muted,
+        ls: 1.3,
+      })
+    );
+
+    const chipY = labelY + 12;
+    const chipH = 30;
+    const pad = 9;
+    const dot = 6;
+    const dotGap = 7;
+    const gap = 8;
+    const chipWidths = (size) => also.map((name) => pad + dot + dotGap + textWidth(name, size) + pad);
+    let chipSize = 13;
+    let widths = chipWidths(chipSize);
+    const total = () => widths.reduce((sum, w) => sum + w, 0) + gap * Math.max(0, also.length - 1);
+    if (total() > pctX - swatchX) {
+      chipSize = 12;
+      widths = chipWidths(chipSize);
+    }
+
+    let chipX = swatchX;
+    also.forEach((name, index) => {
+      const w = widths[index];
+      card.add(
+        `<rect x="${num(chipX)}" y="${num(chipY)}" width="${num(w)}" height="${chipH}" rx="8" fill="${theme.sq0}"/>` +
+          `<rect x="${num(chipX + pad)}" y="${num(chipY + 12)}" width="${dot}" height="${dot}" rx="1.6" fill="${theme.accent}"/>` +
+          card.text(name, {
+            x: chipX + pad + dot + dotGap,
+            y: chipY + 20,
+            size: chipSize,
+            weight: 600,
+            fill: theme.text,
+          })
+      );
+      chipX += w + gap;
+    });
+  }
+
   card.add(card.text('1 square = 1%', { x: gridX, y: 366, size: 14, weight: 400, fill: theme.muted }));
-  void legendX;
 
   card.style(
     [

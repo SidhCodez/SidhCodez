@@ -361,6 +361,23 @@ const LINE_ICONS = {
     <rect x="2.8" y="5" width="18.4" height="14" rx="2.6"/>
     <path d="m3.6 7.2 8.4 6 8.4-6"/>
   `,
+  zustand: `
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>
+    <path d="M8.2 8.6h7.6L8.2 15.4h7.6"/>
+  `,
+  amazonec2: `
+    <rect x="3.5" y="4.6" width="17" height="6" rx="2"/>
+    <rect x="3.5" y="13.4" width="17" height="6" rx="2"/>
+    <path d="M7 7.6h.01M7 16.4h.01M10.5 7.6h5M10.5 16.4h5"/>
+  `,
+  chromedevtools: `
+    <rect x="3" y="4.5" width="18" height="15" rx="2.6"/>
+    <path d="M3 9h18"/>
+    <path d="m9.6 12-2 2 2 2M14.4 12l2 2-2 2"/>
+  `,
+  windows: `
+    <path d="M4 5.7 11 4.7v6.5H4zM13 4.4l7-.9v7.7h-7zM4 12.8h7v6.5l-7-1zM13 12.8h7v7.7l-7-.9z"/>
+  `,
   generic: `
     <rect x="4" y="4" width="16" height="16" rx="3.2"/>
     <path d="M8 12h8M12 8v8"/>

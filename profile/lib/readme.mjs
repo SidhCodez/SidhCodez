@@ -43,10 +43,12 @@ export function buildSections(ctx) {
     `GitHub activity: ${fmt(stats.commits)} commits, ${fmt(stats.pullRequests)} pull requests, ` +
     `${fmt(stats.issues)} issues, ${fmt(stats.stars)} stars and ${fmt(stats.repos)} repositories${sampleSuffix}.`;
 
+  const alsoLangs = (config.resumeLanguages || []).map(String).filter(Boolean);
   const langAlt =
-    langEntries.length > 0
+    (langEntries.length > 0
       ? `Most used languages: ${langEntries.map((entry) => `${entry.name} ${entry.squares}%`).join(', ')}${sampleSuffix}.`
-      : `Most used languages${sampleSuffix}.`;
+      : `Most used languages${sampleSuffix}.`) +
+    (alsoLangs.length ? ` Also from resume: ${alsoLangs.join(', ')}.` : '');
 
   const currentText = streaks.current.length
     ? `${streaks.current.length} days (${formatRange(streaks.current.start, streaks.current.end)})`

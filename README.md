@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Tech stack: React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, Node.js, Vite, Supabase, Vercel, Netlify, Notion, Figma, Git, GitHub, VS Code."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Tech stack: React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Zustand, GSAP, PWA, Figma, Notion, VS Code, Chrome DevTools, Vite, Git, Node.js, Supabase, PostgreSQL, SQLite, Firebase, Google Sheets, Vercel, Netlify, AWS EC2, CI/CD, GitHub, Vitest, Google Analytics, Search Console, Linux, Windows."></picture>
 </p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity: 334 commits, 11 pull requests, 5 issues, 2 stars and 21 repositories."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages: HTML 58%, JavaScript 29%, TypeScript 7%, CSS 5%, Python 1%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages: HTML 58%, JavaScript 29%, TypeScript 7%, CSS 5%, Python 1%. Also from resume: SQL, SQLite, PostgreSQL."></picture>
 </p>
 
 <p align="center">

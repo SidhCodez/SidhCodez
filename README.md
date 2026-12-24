@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity: 725 commits, 42 pull requests, 31 issues, 186 stars and 24 repositories (sample data)."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages: TypeScript 34%, JavaScript 22%, CSS 14%, HTML 11%, Python 8%, MDX 5%, Other 6% (sample data)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity: 334 commits, 11 pull requests, 5 issues, 2 stars and 21 repositories."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages: HTML 58%, JavaScript 29%, TypeScript 7%, CSS 5%, Python 1%."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar: 1,066 contributions in the last year; current streak 9 days (Dec 15 - Dec 23, 2026); longest streak 34 days (Jun 11 - Jul 14, 2026) (sample data)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar: 371 contributions in the last year; current streak 4 days (Dec 21 - Dec 24, 2026); longest streak 17 days (Nov 23 - Dec 9, 2026)."></picture>
 </p>
 
 <p align="center">

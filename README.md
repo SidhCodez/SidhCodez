@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity: 341 commits, 11 pull requests, 5 issues, 2 stars and 21 repositories."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity: 352 commits, 11 pull requests, 5 issues, 2 stars and 21 repositories."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages: HTML 58%, JavaScript 29%, TypeScript 7%, CSS 5%, Python 1%. Also from resume: SQL, SQLite, PostgreSQL."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar: 378 contributions in the last year; current streak 4 days (Dec 21 - Dec 24, 2026); longest streak 17 days (Nov 23 - Dec 9, 2026)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar: 389 contributions in the last year; current streak 5 days (Dec 21 - Dec 25, 2026); longest streak 17 days (Nov 23 - Dec 9, 2026)."></picture>
 </p>
 
 <p align="center">
